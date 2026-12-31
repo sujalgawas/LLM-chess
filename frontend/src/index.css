@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  --bg: #161512;
+  --surface: #262421;
+  --surface-alt: #1f1d1a;
+  --border: #383530;
+  --text: #f1f0ec;
+  --muted: #a6a29a;
+  --accent: #81b64c;
+  --accent-hover: #95cc5d;
+  --accent-soft: rgba(129, 182, 76, 0.16);
+  --info: #38bdf8;
+  --warning: #eab308;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+code,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(129, 182, 76, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(129, 182, 76, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(129, 182, 76, 0);
+  }
+}
+
+.stepper-pulse {
+  animation: pulseRing 1.5s infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
