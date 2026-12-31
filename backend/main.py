@@ -2,7 +2,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from agent_graph import SYSTEM_PROMPT, prepare_graph, validate_graph
+try:
+    from .agent_graph import SYSTEM_PROMPT, prepare_graph, validate_graph
+except ImportError:
+    from agent_graph import SYSTEM_PROMPT, prepare_graph, validate_graph
 
 app = FastAPI(title="Chess AI LangGraph Backend (SFT V3)", version="3.0.0")
 

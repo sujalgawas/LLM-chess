@@ -5,14 +5,24 @@ from typing import Annotated, TypedDict
 import chess
 from langgraph.graph import END, START, StateGraph
 
-from chess_utils import (
-    classify_phase,
-    compute_material_diff,
-    compute_tactical_moves,
-    find_immediate_threats,
-    render_ascii_board,
-    render_tagged_board_prompt,
-)
+try:
+    from .chess_utils import (
+        classify_phase,
+        compute_material_diff,
+        compute_tactical_moves,
+        find_immediate_threats,
+        render_ascii_board,
+        render_tagged_board_prompt,
+    )
+except ImportError:
+    from chess_utils import (
+        classify_phase,
+        compute_material_diff,
+        compute_tactical_moves,
+        find_immediate_threats,
+        render_ascii_board,
+        render_tagged_board_prompt,
+    )
 
 SYSTEM_PROMPT = (
     "You are a strong chess engine. You are given the board state, current threats, and "
